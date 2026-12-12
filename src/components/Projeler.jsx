@@ -3,11 +3,10 @@ import Belir from './Belir'
 import { kategoriler, projeler } from '../data/projeler'
 import './Projeler.css'
 
-const ONIZLEME_OZELLIK = 4
-
-function detayVarMi(proje) {
-  return Boolean(proje.detay || proje.rol || proje.ozellikler?.length)
-}
+// Kartta gösterilen en fazla öne çıkan ve teknoloji sayısı.
+// Geri kalanı "Tüm ayrıntılar" penceresinde görünür.
+const KART_OZELLIK = 3
+const KART_ETIKET = 6
 
 function kategoriAdi(id) {
   return kategoriler.find((k) => k.id === id)?.ad ?? ''
@@ -57,12 +56,18 @@ function MetaSatiri({ proje }) {
   )
 }
 
-function Etiketler({ liste }) {
+function Etiketler({ liste, kalan = 0 }) {
   return (
     <ul className="proje-etiketler" aria-label="Kullanılan teknolojiler">
       {liste.map((tek) => (
         <li key={tek}>{tek}</li>
       ))}
+      {kalan > 0 && (
+        <li className="etiket-kalan">
+          +{kalan}
+          <span className="sr-only"> teknoloji daha</span>
+        </li>
+      )}
     </ul>
   )
 }
@@ -97,48 +102,13 @@ function DisBaglanti({ link }) {
   )
 }
 
-function OneCikanKart({ proje, ac }) {
-  const onizleme = proje.ozellikler.slice(0, ONIZLEME_OZELLIK)
-  const kalan = proje.ozellikler.length - onizleme.length
-
-  return (
-    <article className="one-cikan-kart">
-      <div className="one-cikan-sol">
-        <MetaSatiri proje={proje} />
-        <h3>{proje.baslik}</h3>
-        <p className="proje-aciklama">{proje.aciklama}</p>
-        {proje.rol && (
-          <p className="proje-rol">
-            <span className="proje-rol-etiket">Rolüm</span>
-            {proje.rol}
-          </p>
-        )}
-        <Etiketler liste={proje.teknolojiler} />
-        <div className="proje-eylemler">
-          <button type="button" className="detay-buton" onClick={() => ac(proje)}>
-            Tüm ayrıntılar
-            <span className="sr-only">: {proje.baslik}</span>
-          </button>
-          <DisBaglanti link={proje.link} />
-        </div>
-      </div>
-
-      <div className="one-cikan-sag">
-        <h4>Öne çıkanlar</h4>
-        <ul className="ozellik-listesi">
-          {onizleme.map((o) => (
-            <Ozellik key={typeof o === 'string' ? o : o.baslik} ozellik={o} />
-          ))}
-        </ul>
-        {kalan > 0 && (
-          <p className="ozellik-kalan">ve {kalan} özellik daha</p>
-        )}
-      </div>
-    </article>
-  )
-}
-
 function ProjeKart({ proje, ac }) {
+  const ozellikler = proje.ozellikler ?? []
+  const onizleme = ozellikler.slice(0, KART_OZELLIK)
+  const kalanOzellik = ozellikler.length - onizleme.length
+  const etiketler = proje.teknolojiler.slice(0, KART_ETIKET)
+  const kalanEtiket = proje.teknolojiler.length - etiketler.length
+
   return (
     <article className="proje-kart">
       {proje.gorsel ? (
@@ -158,14 +128,35 @@ function ProjeKart({ proje, ac }) {
         <MetaSatiri proje={proje} />
         <h3>{proje.baslik}</h3>
         <p className="proje-aciklama">{proje.aciklama}</p>
-        <Etiketler liste={proje.teknolojiler} />
+
+        {proje.rol && (
+          <p className="proje-rol">
+            <span className="proje-rol-etiket">Rolüm</span>
+            {proje.rol}
+          </p>
+        )}
+
+        {onizleme.length > 0 && (
+          <div className="kart-ozellikler">
+            <h4>Öne çıkanlar</h4>
+            <ul className="ozellik-listesi">
+              {onizleme.map((o) => (
+                <Ozellik key={typeof o === 'string' ? o : o.baslik} ozellik={o} />
+              ))}
+            </ul>
+            {kalanOzellik > 0 && (
+              <p className="ozellik-kalan">ve {kalanOzellik} özellik daha</p>
+            )}
+          </div>
+        )}
+
+        <Etiketler liste={etiketler} kalan={kalanEtiket} />
+
         <div className="proje-eylemler">
-          {detayVarMi(proje) && (
-            <button type="button" className="detay-buton" onClick={() => ac(proje)}>
-              Ayrıntılar
-              <span className="sr-only">: {proje.baslik}</span>
-            </button>
-          )}
+          <button type="button" className="detay-buton" onClick={() => ac(proje)}>
+            Tüm ayrıntılar
+            <span className="sr-only">: {proje.baslik}</span>
+          </button>
           <DisBaglanti link={proje.link} />
         </div>
       </div>
@@ -213,6 +204,9 @@ function ProjeDetay({ proje, kapat }) {
             <span aria-hidden="true">×</span>
           </button>
 
+          {proje.gorsel && (
+            <img className="proje-detay-gorsel" src={proje.gorsel} alt="" />
+          )}
           <MetaSatiri proje={proje} />
           <h3 id="proje-detay-baslik">{proje.baslik}</h3>
           <p className="proje-aciklama">{proje.aciklama}</p>
@@ -252,11 +246,9 @@ function Projeler() {
   const gorunen = projeler.filter(
     (p) => filtre === 'tumu' || p.kategori === filtre
   )
-  const oneCikanlar = gorunen.filter((p) => p.ozellikler?.length)
-  const digerleri = gorunen.filter((p) => !p.ozellikler?.length)
 
   return (
-    <section className="bolum" id="projeler">
+    <section className="bolum bolum-genis" id="projeler">
       <h2 className="bolum-baslik">Projeler</h2>
 
       <div className="filtre" role="group" aria-label="Projeleri alana göre süz">
@@ -284,25 +276,13 @@ function Projeler() {
         {gorunen.length} proje gösteriliyor
       </p>
 
-      {oneCikanlar.length > 0 && (
-        <div className="one-cikan-liste">
-          {oneCikanlar.map((proje) => (
-            <Belir key={proje.baslik}>
-              <OneCikanKart proje={proje} ac={setSecili} />
-            </Belir>
-          ))}
-        </div>
-      )}
-
-      {digerleri.length > 0 && (
-        <div className="proje-izgara">
-          {digerleri.map((proje, index) => (
-            <Belir key={proje.baslik} gecikme={(index % 3) * 120}>
-              <ProjeKart proje={proje} ac={setSecili} />
-            </Belir>
-          ))}
-        </div>
-      )}
+      <div className="proje-izgara">
+        {gorunen.map((proje, index) => (
+          <Belir key={proje.baslik} gecikme={(index % 3) * 120}>
+            <ProjeKart proje={proje} ac={setSecili} />
+          </Belir>
+        ))}
+      </div>
 
       <ProjeDetay proje={secili} kapat={() => setSecili(null)} />
     </section>
