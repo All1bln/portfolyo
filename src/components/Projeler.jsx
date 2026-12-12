@@ -2,6 +2,25 @@ import Belir from './Belir'
 
 const projeler = [
   {
+    baslik: 'MediZeyn: Sağlık Profesyonelleri Topluluk Platformu',
+    aciklama: "Türkiye'deki sağlık profesyonellerinin birbirini bulup iletişim kurabildiği bir dernek platformu. Herkese açık tanıtım sitesi, yalnızca onaylı üyelerin girebildiği üye alanı ve yönetim panelinden oluşuyor. Geliştirmenin büyük kısmı bitti, yayına hazırlık sürüyor.",
+    teknolojiler: [
+      'Laravel 13',
+      'PHP 8.5',
+      'Inertia.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Filament 5',
+      'MySQL 8.4',
+      'Pest',
+      'Nginx',
+      'Ubuntu',
+    ],
+    link: '',
+  },
+  {
     baslik: 'Görme Engelliler İçin Türkçe Sesli Asistan',
     aciklama: 'Kişisel bir sesli asistan olarak başlayan bu projeyi, görme engelli ve az gören kullanıcılar için bir sağlık ve erişilebilirlik ürününe dönüştürdüm. Mevcut çözümler çoğunlukla telefon kamerasıyla nesneleri anlatmaya odaklanıyor; bu proje ise bilgisayar kullanımına ve Türkçeye odaklanıyor. Kod adı Jarvis, çalışan prototip (v2), Aralık 2026.',
     teknolojiler: [
