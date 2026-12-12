@@ -461,13 +461,13 @@ html:has(.proje-detay[open]) {
 
 /* ---------- Duyarlı düzen ---------- */
 
-@media (max-width: 1200px) {
+@media (max-width: 1440px) {
   .proje-izgara {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .proje-izgara {
     grid-template-columns: 1fr;
   }

@@ -33,12 +33,14 @@
 }
 
 html {
+  /* 19px taban: rem ile verilen tüm yazı ve boşluklar orantılı büyür */
+  font-size: 118.75%;
   scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--yazi);
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   background: var(--bg);
   color: var(--metin);
   line-height: 1.65;
