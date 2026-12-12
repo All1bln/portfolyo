@@ -2,6 +2,19 @@ import Belir from './Belir'
 
 const projeler = [
   {
+    baslik: 'Görme Engelliler İçin Türkçe Sesli Asistan',
+    aciklama: 'Kişisel bir sesli asistan olarak başlayan bu projeyi, görme engelli ve az gören kullanıcılar için bir sağlık ve erişilebilirlik ürününe dönüştürdüm. Mevcut çözümler çoğunlukla telefon kamerasıyla nesneleri anlatmaya odaklanıyor; bu proje ise bilgisayar kullanımına ve Türkçeye odaklanıyor. Kod adı Jarvis, çalışan prototip (v2), Aralık 2026.',
+    teknolojiler: [
+      'Yerel LLM (GPU)',
+      'Windows UI Automation',
+      'NVDA/JAWS entegrasyonu',
+      'OCR',
+      'Karekod (GS1/İTS) çözümleme',
+      'Web tabanlı mobil arayüz',
+    ],
+    link: '',
+  },
+  {
     baslik: 'Soul Poker',
     aciklama: '2D pixel art tarzında bir kart oyunu. Team Maniac Studios bünyesinde geliştiriliyor.',
     teknolojiler: ['Oyun Geliştirme', 'Pixel Art'],
