@@ -7,13 +7,17 @@ import Iletisim from './components/Iletisim'
 import Footer from './components/Footer'
 import Belir from './components/Belir'
 import './App.css'
+import './tasarim.css'
 
 function App() {
   return (
     <>
+      <a href="#icerik" className="atla-link">
+        İçeriğe geç
+      </a>
       <Arkaplan />
       <Navbar />
-      <main>
+      <main id="icerik" tabIndex={-1}>
         <Hero />
         <Belir>
           <Hakkimda />

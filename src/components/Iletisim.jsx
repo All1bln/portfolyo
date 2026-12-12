@@ -1,20 +1,4 @@
-const baglantilar = [
-  {
-    ad: 'E-posta',
-    deger: 'aliebilen3@gmail.com',
-    link: 'mailto:aliebilen3@gmail.com',
-  },
-  {
-    ad: 'GitHub',
-    deger: 'github.com/All1bln',
-    link: 'https://github.com/All1bln',
-  },
-  {
-    ad: 'LinkedIn',
-    deger: 'Aliekber Bilen',
-    link: 'https://www.linkedin.com/in/aliekber-bilen-42bb9b211/?isSelfProfile=true',
-  },
-]
+import { baglantilar } from '../data/iletisim'
 
 function Iletisim() {
   return (
@@ -27,9 +11,19 @@ function Iletisim() {
       <ul className="iletisim-listesi">
         {baglantilar.map((b) => (
           <li key={b.ad}>
-            <span className="iletisim-ad">{b.ad}</span>
-            <a href={b.link} target="_blank" rel="noreferrer">
-              {b.deger}
+            <a
+              href={b.link}
+              target={b.link.startsWith('mailto:') ? undefined : '_blank'}
+              rel="noreferrer"
+            >
+              <span className="iletisim-ad">{b.ad}</span>
+              <span className="iletisim-deger">{b.deger}</span>
+              <span className="iletisim-ok" aria-hidden="true">
+                →
+              </span>
+              {!b.link.startsWith('mailto:') && (
+                <span className="sr-only"> (yeni sekmede açılır)</span>
+              )}
             </a>
           </li>
         ))}

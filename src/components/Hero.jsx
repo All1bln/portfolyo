@@ -1,3 +1,5 @@
+import { baglantilar } from '../data/iletisim'
+
 function Hero() {
   return (
     <section className="giris">
@@ -16,11 +18,29 @@ function Hero() {
             İletişime Geç
           </a>
         </div>
+        <ul className="giris-sosyal" aria-label="Profillerim">
+          {baglantilar
+            .filter((b) => !b.link.startsWith('mailto:'))
+            .map((b) => (
+              <li key={b.ad}>
+                <a href={b.link} target="_blank" rel="noreferrer">
+                  {b.ad}
+                  <span className="sr-only"> (yeni sekmede açılır)</span>
+                </a>
+              </li>
+            ))}
+        </ul>
       </div>
 
       <div className="giris-foto">
-        <img src="/images/profil.jpeg" alt="Ali" />
+        <div className="foto-halka">
+          <img src="/images/profil.jpeg" alt="Aliekber Bilen" />
+        </div>
       </div>
+
+      <a href="#hakkimda" className="asagi-ok" aria-label="Hakkımda bölümüne in">
+        <span aria-hidden="true" />
+      </a>
     </section>
   )
 }

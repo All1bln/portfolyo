@@ -1,11 +1,4 @@
-const beceriler = [
-  'React',
-  'JavaScript',
-  'Unreal Engine 5',
-  'Veri Analizi',
-  'Oyun Geliştirme',
-  'Ekip Yönetimi'
-]
+import { beceriKategorileri } from '../data/beceriler'
 
 function Hakkimda() {
   return (
@@ -23,12 +16,24 @@ function Hakkimda() {
         </p>
       </div>
 
-      <h3 className="alt-baslik">Becerilerim</h3>
-      <ul className="beceri-listesi">
-        {beceriler.map((beceri) => (
-          <li key={beceri}>{beceri}</li>
+      <h3 className="alt-baslik" id="beceriler">Becerilerim</h3>
+      <div className="beceri-izgara">
+        {beceriKategorileri.map((kategori, i) => (
+          <section
+            key={kategori.baslik}
+            className="beceri-kart"
+            aria-labelledby={`beceri-kategori-${i}`}
+          >
+            <h4 id={`beceri-kategori-${i}`}>{kategori.baslik}</h4>
+            <p>{kategori.aciklama}</p>
+            <ul className="beceri-listesi">
+              {kategori.beceriler.map((beceri) => (
+                <li key={beceri}>{beceri}</li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
     </section>
   )
 }
