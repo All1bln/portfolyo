@@ -11,12 +11,15 @@
 //   durumTonu     Rozet rengi: 'yesil' | 'sari' | 'mavi' (varsayılan 'mavi')
 //   tarih         Ör. 'Aralık 2026'
 //   kodAdi        Ör. 'Jarvis'
+//   altBaslik     Başlığın altında görünen tür/teknoloji satırı
 //   rol           Projedeki rolün
 //   detay         Ayrıntı penceresinde açıklamanın altında görünen ek paragraf
 //   ozellikler    Öne çıkanlar: string ya da { baslik, metin } dizisi.
 //                 Doluysa proje geniş "öne çıkan" kart olarak gösterilir.
 //   gorsel        '/images/<dosya>' (public/images içinde)
-//   link          Dış bağlantı
+//   link          Dış bağlantı ("Projeyi Gör")
+//   video         YouTube adresi; kartta bağlantı, ayrıntı penceresinde gömülü video
+//   videoMetni    Video bağlantısının metni (varsayılan 'Videoyu izle')
 
 export const kategoriler = [
   { id: 'tumu', ad: 'Tümü' },
@@ -130,12 +133,47 @@ export const projeler = [
     link: 'https://www.teammaniacstudios.com/',
   },
   {
-    baslik: 'Lost in Mind: Chapter 1',
+    baslik: 'Lost in Mind',
+    altBaslik: "Hikâye odaklı hayatta kalma korku FPS'i · Unreal Engine 5 (C++) · Team Maniac",
     kategori: 'oyun',
+    durum: 'Geliştiriliyor',
+    durumTonu: 'mavi',
     aciklama:
-      'Unreal Engine 5 ile geliştirilen psikolojik korku ve hayatta kalma oyunu.',
-    teknolojiler: ['Unreal Engine 5', 'Oyun Geliştirme'],
+      'Lost in Mind, oyuncuyu gerçekle zihnin arasındaki çizginin bulanıklaştığı bir dünyaya sürükleyen, hikâye odaklı bir birinci şahıs hayatta kalma korku oyunu.',
+    rol: "Team Maniac'ın kurucu ortaklarından biriyim ve yaklaşık bir yıldır ekiple birlikte oyunu geliştiriyoruz. Projenin yönüne dair kararlarda yer alıyorum, yazılımcı olarak da oynanış sistemlerini C++ ile tasarlayıp geliştiriyorum.",
+    ozellikler: [
+      {
+        baslik: 'Modüler etkileşim altyapısı',
+        metin:
+          'Kapı, çekmece, eşya alma ve inceleme gibi etkileşimler tek bir bileşenle kuruluyor. Tasarımcılar kod yazmadan editörden yeni etkileşimler ekleyebiliyor.',
+      },
+      {
+        baslik: 'Envanter, ekipman ve crafting',
+        metin: 'Oyuncu eşya topluyor, kuşanıyor ve yeni eşyalar üretebiliyor.',
+      },
+      {
+        baslik: 'Yakın dövüş ve ateşli silahlar',
+        metin: 'Hafif ve ağır vuruşlu balta, savunma ve tabanca nişan alma var.',
+      },
+      {
+        baslik: 'Düşman yapay zekâsı',
+        metin:
+          'Düşmanlar sese tepki veriyor. Açık bir TV ya da oyuncunun çıkardığı gürültü onları çekebiliyor.',
+      },
+      {
+        baslik: 'Anlatı ve kayıt sistemi',
+        metin: 'Hikâye ilerleyişi, notlar ve dünyanın durumu kaydediliyor.',
+      },
+      {
+        baslik: 'Dinamik nişangah ve zoom',
+        metin:
+          'Nişangah hareket, ateş ve hedefe göre tepki veriyor. Sağ tıkla hafif bir yakınlaştırma yapılabiliyor.',
+      },
+    ],
+    teknolojiler: ['Unreal Engine 5', 'C++', 'Oyun Geliştirme'],
     gorsel: '/images/lost-in-mind.png',
+    video: 'https://www.youtube.com/watch?v=TXLfZFiXU1Q',
+    videoMetni: "Teaser'ı izle",
     link: 'https://store.steampowered.com/app/5309370/LOST_IN_MIND_Chapter_1/',
   },
   {

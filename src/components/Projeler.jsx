@@ -91,6 +91,45 @@ function Ozellik({ ozellik }) {
   )
 }
 
+function youtubeKimligi(adres) {
+  try {
+    const url = new URL(adres)
+    if (url.hostname === 'youtu.be') return url.pathname.slice(1)
+    if (url.hostname.endsWith('youtube.com')) return url.searchParams.get('v')
+  } catch {
+    return null
+  }
+  return null
+}
+
+function VideoBaglantisi({ proje }) {
+  if (!proje.video) return null
+  return (
+    <a className="proje-baglanti" href={proje.video} target="_blank" rel="noreferrer">
+      <span aria-hidden="true">▶ </span>
+      {proje.videoMetni ?? 'Videoyu izle'}
+      <span className="sr-only"> (yeni sekmede açılır)</span>
+    </a>
+  )
+}
+
+function GomuluVideo({ proje }) {
+  const kimlik = proje.video && youtubeKimligi(proje.video)
+  if (!kimlik) return null
+  return (
+    <div className="proje-video">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(kimlik)}`}
+        title={`${proje.baslik}: ${proje.videoMetni ?? 'video'}`}
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+    </div>
+  )
+}
+
 function DisBaglanti({ link }) {
   if (!link) return null
   return (
@@ -127,6 +166,7 @@ function ProjeKart({ proje, ac }) {
       <div className="proje-icerik">
         <MetaSatiri proje={proje} />
         <h3>{proje.baslik}</h3>
+        {proje.altBaslik && <p className="proje-alt-baslik">{proje.altBaslik}</p>}
         <p className="proje-aciklama">{proje.aciklama}</p>
 
         {proje.rol && (
@@ -157,6 +197,7 @@ function ProjeKart({ proje, ac }) {
             Tüm ayrıntılar
             <span className="sr-only">: {proje.baslik}</span>
           </button>
+          <VideoBaglantisi proje={proje} />
           <DisBaglanti link={proje.link} />
         </div>
       </div>
@@ -204,11 +245,16 @@ function ProjeDetay({ proje, kapat }) {
             <span aria-hidden="true">×</span>
           </button>
 
-          {proje.gorsel && (
-            <img className="proje-detay-gorsel" src={proje.gorsel} alt="" />
+          {proje.video ? (
+            <GomuluVideo proje={proje} />
+          ) : (
+            proje.gorsel && (
+              <img className="proje-detay-gorsel" src={proje.gorsel} alt="" />
+            )
           )}
           <MetaSatiri proje={proje} />
           <h3 id="proje-detay-baslik">{proje.baslik}</h3>
+          {proje.altBaslik && <p className="proje-alt-baslik">{proje.altBaslik}</p>}
           <p className="proje-aciklama">{proje.aciklama}</p>
           {proje.detay && <p className="proje-aciklama">{proje.detay}</p>}
 
@@ -232,7 +278,10 @@ function ProjeDetay({ proje, kapat }) {
 
           <h4>Teknolojiler</h4>
           <Etiketler liste={proje.teknolojiler} />
-          <DisBaglanti link={proje.link} />
+          <div className="proje-eylemler">
+            <VideoBaglantisi proje={proje} />
+            <DisBaglanti link={proje.link} />
+          </div>
         </div>
       )}
     </dialog>
