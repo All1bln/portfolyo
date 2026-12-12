@@ -6,7 +6,7 @@
 }
 
 ::selection {
-  color: #0b1020;
+  color: var(--vurgu-ustu);
   background: var(--vurgu);
 }
 
@@ -40,7 +40,7 @@ main:focus {
   left: 0.75rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  color: #0b1020;
+  color: var(--vurgu-ustu);
   font-weight: 600;
   text-decoration: none;
   background: var(--vurgu);
@@ -88,22 +88,22 @@ main:focus {
 
 .navbar {
   padding: 0.9rem var(--yan-bosluk);
-  background: rgba(11, 16, 32, 0.55);
+  background: rgba(var(--yuzey-rgb), 0.55);
   border-bottom: 1px solid transparent;
   transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
 .navbar.kaydirildi {
-  background: rgba(11, 16, 32, 0.88);
+  background: rgba(var(--yuzey-rgb), 0.88);
   border-bottom-color: var(--kenar);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 30px var(--golge);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-family: var(--yazi);
 }
 
 .logo .gradyan {
@@ -112,7 +112,7 @@ main:focus {
 }
 
 .logo-ad {
-  color: #e2e8f0;
+  color: var(--metin);
   font-size: 1rem;
   font-weight: 500;
 }
@@ -129,12 +129,12 @@ main:focus {
 }
 
 .menu a:hover {
-  color: #f1f5f9;
+  color: var(--metin-guclu);
   background: rgba(148, 163, 184, 0.1);
 }
 
 .menu a.aktif {
-  color: #0b1020;
+  color: var(--vurgu-ustu);
   font-weight: 600;
   background: linear-gradient(90deg, var(--vurgu), var(--vurgu2));
 }
@@ -147,7 +147,7 @@ main:focus {
   .menu {
     padding: 1rem var(--yan-bosluk);
     gap: 0.3rem;
-    background: rgba(11, 16, 32, 0.97);
+    background: rgba(var(--yuzey-rgb), 0.97);
     border-bottom: 1px solid var(--kenar);
   }
 
@@ -303,9 +303,9 @@ main:focus {
 
 .beceri-kart h4 {
   margin-bottom: 0.25rem;
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-family: var(--yazi);
   font-size: 1.15rem;
-  color: #f1f5f9;
+  color: var(--metin-guclu);
 }
 
 .beceri-kart p {
@@ -321,8 +321,8 @@ main:focus {
 .beceri-listesi li {
   padding: 0.3rem 0.8rem;
   font-size: 0.85rem;
-  color: #e2e8f0;
-  background: rgba(11, 16, 32, 0.7);
+  color: var(--metin);
+  background: rgba(var(--yuzey-rgb), 0.7);
   border: 1px solid var(--kenar);
 }
 
@@ -365,7 +365,7 @@ main:focus {
   gap: 0.35rem;
   height: 100%;
   padding: 1.4rem 3rem 1.4rem 1.5rem;
-  color: #e2e8f0;
+  color: var(--metin);
   text-decoration: none;
   word-break: break-word;
   background: var(--kart);
@@ -439,7 +439,7 @@ main:focus {
 }
 
 .footer-ad {
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-family: var(--yazi);
   font-size: 1.3rem;
   font-weight: 700;
 }
@@ -458,7 +458,7 @@ main:focus {
 
 .footer-menu a,
 .footer-baglantilar a {
-  color: #cbd5e1;
+  color: var(--metin-ikincil);
   text-decoration: none;
 }
 

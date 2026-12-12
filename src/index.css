@@ -1,12 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
-
 :root {
-  --bg: #0b1020;
-  --kart: #131a30;
-  --kenar: #25304f;
-  --vurgu: #38bdf8;
-  --vurgu2: #a78bfa;
-  --soluk: #94a3b8;
+  /* Açık tema */
+  --bg: #f6f4ef;
+  --kart: #ffffff;
+  --kenar: #d6dbe4;
+  --metin: #1e293b;
+  --metin-guclu: #0f172a;
+  --metin-ikincil: #334155;
+  --soluk: #4b5563;
+  --vurgu: #0369a1;
+  --vurgu-koyu: #075985;
+  --vurgu-metin: #075985;
+  --vurgu2: #6d28d9;
+  --vurgu2-metin: #5b21b6;
+  --vurgu-ustu: #ffffff;
+  --yesil-metin: #166534;
+  --sari-metin: #92400e;
+  --yuzey-rgb: 241, 245, 249;
+  --kapak: #eef2f7;
+  --kapak-veri: #e6f0f8;
+  --kapak-oyun: #f0ebfa;
+  --blob1: #7dd3fc;
+  --blob2: #c4b5fd;
+  --golge: rgba(15, 23, 42, 0.08);
+  --perde: rgba(15, 23, 42, 0.45);
+  --yazi: 'Times New Roman', Times, serif;
 }
 
 * {
@@ -20,14 +37,22 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--yazi);
+  font-size: 1.125rem;
   background: var(--bg);
-  color: #e2e8f0;
-  line-height: 1.6;
+  color: var(--metin);
+  line-height: 1.65;
+}
+
+button {
+  font-family: inherit;
 }
 
 h1,
 h2,
-h3 {
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
+h3,
+h4 {
+  font-family: var(--yazi);
+  font-weight: 700;
+  letter-spacing: -0.005em;
 }
