@@ -71,7 +71,7 @@ export const projeler = [
     alinti: {
       metin:
         "… verilerimizin toplanmasında büyük emeği olan ve CERTAIN kayıt sisteminde hayati öneme sahip olan sevgili Ali Ekber Bilen'e …",
-      kaynak: 'Teşekkür paylaşımından',
+      kaynak: 'Prof. Dr. Mehmet Taşdemir, teşekkür paylaşımından',
     },
     teknolojiler: [
       'Veri Analizi',
