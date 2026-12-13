@@ -41,6 +41,7 @@ export const beceriKategorileri = [
     beceriler: [
       'Veri Analizi',
       'Veritabanı tasarımı',
+      'Klinik kayıt sistemleri',
       'Excel',
       'Google Documents',
       'Sağlık verisi',

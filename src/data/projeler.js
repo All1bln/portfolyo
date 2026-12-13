@@ -18,6 +18,10 @@
 //                 Doluysa proje geniş "öne çıkan" kart olarak gösterilir.
 //   gorsel        '/images/<dosya>' (public/images içinde)
 //   link          Dış bağlantı ("Projeyi Gör")
+//   linkMetni     Dış bağlantının metni (varsayılan 'Projeyi Gör')
+//   vitrin        true ise kart tam genişlikte, vurgulu bir panelle gösterilir
+//   kisaAd, tamAd Vitrin panelinde büyük yazılan ad ve açılımı
+//   alinti        { metin, kaynak }: vitrin panelinde ve ayrıntı penceresinde alıntı
 //   video         YouTube adresi; kartta bağlantı, ayrıntı penceresinde gömülü video
 //   videoMetni    Video bağlantısının metni (varsayılan 'Videoyu izle')
 
@@ -29,6 +33,55 @@ export const kategoriler = [
 ]
 
 export const projeler = [
+  {
+    baslik: 'CERTAIN: Avrupa Çocuk Böbrek Nakli Kayıt Sistemi',
+    vitrin: true,
+    kisaAd: 'CERTAIN',
+    tamAd: 'Cooperative European Paediatric Renal TransplAnt INitiative',
+    kategori: 'veri',
+    durum: 'Uluslararası kayıt sistemi',
+    durumTonu: 'mavi',
+    altBaslik:
+      'Veri analisti · İstinye Üniversitesi Liv Hospital Bahçeşehir, Organ Nakli Bölümü',
+    aciklama:
+      "Prof. Dr. Mehmet Taşdemir ile birlikte, hastanemizin verilerini Avrupa'nın çocuk böbrek nakli kayıt sistemi CERTAIN'e girdim.",
+    rol: 'Veri analisti olarak hastanemizdeki nakil verilerinin toplanmasında ve CERTAIN kayıt sistemine girilmesinde görev aldım.',
+    detay:
+      'CERTAIN, Avusturya, Almanya ve İsviçre Çocuk Nefrolojisi Derneği (GPN) tarafından kurulan, çocuk böbrek nakli alanında Avrupa çapında bir kayıt sistemi ve akademik araştırma ağı. Böbrek nakli olan çocukların kısa ve uzun dönem sonuçlarını izliyor; bu veriler klinik araştırma, kalite güvencesi ve hasta bakımını iyileştirmek için kullanılıyor.',
+    ozellikler: [
+      {
+        baslik: 'Avrupa çapında ağ',
+        metin:
+          'Veriler, çok sayıda çocuk nefrolojisi ve nakil merkezinin ortak kullandığı web tabanlı bir kayıt sistemine giriliyor.',
+      },
+      {
+        baslik: 'Uzun dönem takip',
+        metin: 'Sistem, böbrek nakli olan çocukların kısa ve uzun dönem sonuçlarını izliyor.',
+      },
+      {
+        baslik: 'Araştırma ve kalite',
+        metin:
+          'Kayıtlar klinik araştırma, kalite güvencesi ve hasta bakımını iyileştirmek için kullanılıyor.',
+      },
+      {
+        baslik: 'Klinisyenle birlikte',
+        metin: 'Veri girişini Prof. Dr. Mehmet Taşdemir ile birlikte yürüttüm.',
+      },
+    ],
+    alinti: {
+      metin:
+        "… verilerimizin toplanmasında büyük emeği olan ve CERTAIN kayıt sisteminde hayati öneme sahip olan sevgili Ali Ekber Bilen'e …",
+      kaynak: 'Teşekkür paylaşımından',
+    },
+    teknolojiler: [
+      'Veri Analizi',
+      'Klinik veri girişi',
+      'Uluslararası kayıt sistemi',
+      'Çocuk böbrek nakli',
+    ],
+    link: 'https://certain-registry.kikli.uni-heidelberg.de/',
+    linkMetni: "CERTAIN'in sitesi",
+  },
   {
     baslik: 'MediZeyn: Sağlık Profesyonelleri Topluluk Platformu',
     kategori: 'yazilim',

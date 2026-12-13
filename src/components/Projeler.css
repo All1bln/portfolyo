@@ -529,3 +529,94 @@ html:has(.proje-detay[open]) {
   height: 100%;
   border: 0;
 }
+
+/* ---------- Vitrin kartı (öne çıkan çalışma) ---------- */
+
+.proje-izgara > .izgara-tam {
+  grid-column: 1 / -1;
+}
+
+.proje-kart.vitrin {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.vitrin-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: clamp(1.75rem, 3vw, 3rem);
+  background: linear-gradient(140deg, var(--vurgu-koyu), var(--vurgu2-metin));
+  color: #fff;
+}
+
+.vitrin-ust {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vitrin-ad {
+  margin: 0;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.vitrin-tam-ad {
+  margin: 0;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.vitrin-panel .proje-alinti {
+  margin: 0.6rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid rgba(255, 255, 255, 0.85);
+}
+
+.vitrin-panel .proje-alinti p {
+  color: #fff;
+}
+
+.vitrin-panel .proje-alinti figcaption {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.proje-alinti {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--vurgu);
+}
+
+.proje-alinti blockquote {
+  margin: 0;
+}
+
+.proje-alinti p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--metin-guclu);
+}
+
+.proje-alinti figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+
+.proje-kart.vitrin .proje-icerik {
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .proje-kart.vitrin {
+    grid-template-columns: 1fr;
+  }
+}

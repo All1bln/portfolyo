@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 
-function Belir({ children, gecikme = 0 }) {
+function Belir({ children, gecikme = 0, sinif }) {
   const ref = useRef(null)
   const [gorunur, setGorunur] = useState(false)
 
@@ -23,7 +23,7 @@ function Belir({ children, gecikme = 0 }) {
   return (
     <div
       ref={ref}
-      className={gorunur ? 'belir goster' : 'belir'}
+      className={[gorunur ? 'belir goster' : 'belir', sinif].filter(Boolean).join(' ')}
       style={{ transitionDelay: `${gecikme}ms` }}
     >
       {children}

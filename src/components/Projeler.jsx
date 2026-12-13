@@ -130,14 +130,43 @@ function GomuluVideo({ proje }) {
   )
 }
 
-function DisBaglanti({ link }) {
+function DisBaglanti({ link, metin = 'Projeyi Gör' }) {
   if (!link) return null
   return (
     <a className="proje-baglanti" href={link} target="_blank" rel="noreferrer">
-      Projeyi Gör
+      {metin}
       <span aria-hidden="true"> →</span>
       <span className="sr-only"> (yeni sekmede açılır)</span>
     </a>
+  )
+}
+
+function Alinti({ alinti }) {
+  if (!alinti) return null
+  return (
+    <figure className="proje-alinti">
+      <blockquote>
+        <p>“{alinti.metin}”</p>
+      </blockquote>
+      {alinti.kaynak && <figcaption>{alinti.kaynak}</figcaption>}
+    </figure>
+  )
+}
+
+function VitrinPaneli({ proje }) {
+  return (
+    <div className="vitrin-panel">
+      <p className="vitrin-ust">Öne çıkan çalışma</p>
+      <p className="vitrin-ad" aria-hidden="true">
+        {proje.kisaAd}
+      </p>
+      {proje.tamAd && (
+        <p className="vitrin-tam-ad" lang="en">
+          {proje.tamAd}
+        </p>
+      )}
+      <Alinti alinti={proje.alinti} />
+    </div>
   )
 }
 
@@ -149,8 +178,10 @@ function ProjeKart({ proje, ac }) {
   const kalanEtiket = proje.teknolojiler.length - etiketler.length
 
   return (
-    <article className="proje-kart">
-      {proje.gorsel ? (
+    <article className={proje.vitrin ? 'proje-kart vitrin' : 'proje-kart'}>
+      {proje.vitrin ? (
+        <VitrinPaneli proje={proje} />
+      ) : proje.gorsel ? (
         <div className="proje-gorsel-kutu">
           <img className="proje-gorsel" src={proje.gorsel} alt="" loading="lazy" />
         </div>
@@ -198,7 +229,7 @@ function ProjeKart({ proje, ac }) {
             <span className="sr-only">: {proje.baslik}</span>
           </button>
           <VideoBaglantisi proje={proje} />
-          <DisBaglanti link={proje.link} />
+          <DisBaglanti link={proje.link} metin={proje.linkMetni} />
         </div>
       </div>
     </article>
@@ -257,6 +288,7 @@ function ProjeDetay({ proje, kapat }) {
           {proje.altBaslik && <p className="proje-alt-baslik">{proje.altBaslik}</p>}
           <p className="proje-aciklama">{proje.aciklama}</p>
           {proje.detay && <p className="proje-aciklama">{proje.detay}</p>}
+          <Alinti alinti={proje.alinti} />
 
           {proje.rol && (
             <p className="proje-rol">
@@ -280,7 +312,7 @@ function ProjeDetay({ proje, kapat }) {
           <Etiketler liste={proje.teknolojiler} />
           <div className="proje-eylemler">
             <VideoBaglantisi proje={proje} />
-            <DisBaglanti link={proje.link} />
+            <DisBaglanti link={proje.link} metin={proje.linkMetni} />
           </div>
         </div>
       )}
@@ -327,7 +359,11 @@ function Projeler() {
 
       <div className="proje-izgara">
         {gorunen.map((proje, index) => (
-          <Belir key={proje.baslik} gecikme={(index % 3) * 120}>
+          <Belir
+            key={proje.baslik}
+            gecikme={proje.vitrin ? 0 : (index % 3) * 120}
+            sinif={proje.vitrin ? 'izgara-tam' : undefined}
+          >
             <ProjeKart proje={proje} ac={setSecili} />
           </Belir>
         ))}
