@@ -83,6 +83,62 @@ export const projeler = [
     linkMetni: "CERTAIN'in sitesi",
   },
   {
+    baslik: 'Reçete Ekranı: Hekim Adayları İçin Reçete ve İlaç Order Eğitim Modülü',
+    altBaslik:
+      'AiMed tıp eğitim platformu için geliştirilmiş, gerçeğe yakın reçete ve order simülasyonu',
+    kategori: 'yazilim',
+    durum: 'Teslim edildi, kullanımda',
+    durumTonu: 'yesil',
+    aciklama:
+      "Reçete Ekranı, tıp öğrencilerinin ve hekim adaylarının vaka üzerinde reçete yazmayı pratik edebildiği bir web modülüdür. Ayaktan hastalar için reçete, yatan hastalar için ilaç order'ı yazılabilir.",
+    detay:
+      'AiMed platformunun vaka akışına "Reçete" adımı olarak gömülür. Kendi sunucusunda çalışır ve AiMed\'in kodunu ya da veritabanını değiştirmeyi gerektirmez. Proje müşteriye teslim edildi ve kullanıma alındı.',
+    rol: 'Projeyi tek başıma uçtan uca geliştirdim: gereksinim analizi, veritabanı şeması, klinik kural motoru, arayüz, AiMed entegrasyonu, dağıtım ve entegrasyon dokümantasyonu. Sağlık bilişimi alanındaki deneyimimi klinik iş akışlarının doğru modellenmesinde kullandım.',
+    ozellikler: [
+      {
+        baslik: 'TİTCK/SGK uyumlu ilaç kataloğu',
+        metin:
+          'Barkod, ATC kodu, etken madde, reçete türü (Normal, Kırmızı, Yeşil, Mor, Turuncu) ve SGK EK-4/A geri ödeme bilgisi tutulur. Resmî Excel/CSV listeleri sisteme aktarılabilir.',
+      },
+      {
+        baslik: 'Klinik karar destek motoru',
+        metin:
+          'Alerji ve çapraz reaksiyon kontrolü, 45 ilaç etkileşimi, mükerrer etken madde ve aynı ATC grubu uyarısı, böbrek yetmezliğine (eGFR) ve karaciğer yetmezliğine (Child-Pugh) göre doz uyarıları, 19 etken madde için pediatrik mg/kg/gün doz kontrolü.',
+      },
+      {
+        baslik: 'Eğitime özel değerlendirme',
+        metin:
+          'Öğrenci yazarken uyarı görmez, hata yaparak öğrenir. Reçeteyi tamamladıktan sonra "Değerlendirme" sekmesinde hatalarını ve gerekçelerini görür.',
+      },
+      {
+        baslik: 'Çift yönlü akıllı arama',
+        metin:
+          'İlaç ticari adla da etken maddeyle de aranabilir. Arama Türkçe karakterlere duyarsızdır, sonuçlar yazarken gelir ve klavyeyle seçilebilir.',
+      },
+      {
+        baslik: 'İki ayrı klinik ekran',
+        metin:
+          'Ayaktan hastada reçete yazılır ve PDF olarak yazdırılır. Yatan hastada order verilir, doz ve saat güncellenir, gerekirse order durdurulur.',
+      },
+      {
+        baslik: 'Güvenli ve kolay entegrasyon',
+        metin:
+          'Vaka verisi imzalı, tek kullanımlık bağlantıyla (JWT) gelir. Öğrenci yalnızca kendi vakasını görür; bu kural sunucu tarafında da uygulanır. PHP, Node.js, Python ve C# için bağımlılık gerektirmeyen hazır bağlantı yardımcıları bulunur. Modül iframe içinden ana sayfaya olay bildirir (postMessage) ve sonuçlar bir API ile alınabilir.',
+      },
+    ],
+    teknolojiler: [
+      'TypeScript',
+      'React 18',
+      'Fastify 5',
+      'PostgreSQL 16 (pg_trgm)',
+      'Docker Compose',
+      'JWT (HS256)',
+      'Vite',
+      'Tailwind CSS 4',
+    ],
+    link: '',
+  },
+  {
     baslik: 'MediZeyn: Sağlık Profesyonelleri Topluluk Platformu',
     kategori: 'yazilim',
     durum: 'Yayına hazırlık sürüyor',
