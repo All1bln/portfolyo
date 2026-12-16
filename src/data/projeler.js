@@ -83,6 +83,14 @@ export const projeler = [
     linkMetni: "CERTAIN'in sitesi",
   },
   {
+    baslik: 'Karaciğer Nakli Enfeksiyon Veritabanı',
+    kategori: 'veri',
+    aciklama:
+      "Daha önce oluşturduğum Karaciğer Nakli Veritabanı'na ek olarak, karaciğer nakilli yetişkin hastalarda enfeksiyon verilerini tarayıp topladım. Excel'de 550 hasta ve 110 parametreden oluşan bir veritabanı oluşturdum.",
+    teknolojiler: ['Veri Analizi', 'Veri toplama', 'Excel', 'Karaciğer nakli'],
+    link: '',
+  },
+  {
     baslik: 'Kas Gücü ve El Tremoru Veritabanı',
     kategori: 'veri',
     aciklama:
