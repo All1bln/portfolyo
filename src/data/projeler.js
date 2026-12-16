@@ -83,6 +83,14 @@ export const projeler = [
     linkMetni: "CERTAIN'in sitesi",
   },
   {
+    baslik: 'Kas Gücü ve El Tremoru Veritabanı',
+    kategori: 'veri',
+    aciklama:
+      '6 yaşından büyük çocuk böbrek nakli hastalarında kas gücünü ve ellerdeki titremeyi (tremor) ölçmek için Google Sheets üzerinde bir veritabanı oluşturdum. Veritabanında yaklaşık 50-60 hasta ve 10-20 parametre bulunuyor.',
+    teknolojiler: ['Veri Analizi', 'Google Sheets', 'Excel', 'Çocuk böbrek nakli'],
+    link: '',
+  },
+  {
     baslik: 'Reçete Ekranı: Hekim Adayları İçin Reçete ve İlaç Order Eğitim Modülü',
     altBaslik:
       'AiMed tıp eğitim platformu için geliştirilmiş, gerçeğe yakın reçete ve order simülasyonu',
