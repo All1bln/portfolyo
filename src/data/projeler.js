@@ -157,11 +157,13 @@ export const projeler = [
   {
     baslik: 'MediZeyn: Sağlık Profesyonelleri Topluluk Platformu',
     kategori: 'yazilim',
-    durum: 'Yayına hazırlık sürüyor',
-    durumTonu: 'sari',
+    durum: 'Yayında',
+    durumTonu: 'yesil',
+    tarih: 'Aralık 2026',
     aciklama:
       "Türkiye'deki sağlık profesyonellerinin birbirini bulup iletişim kurabildiği bir dernek platformu. Herkese açık tanıtım sitesi, yalnızca onaylı üyelerin girebildiği üye alanı ve yönetim panelinden oluşuyor.",
-    detay: 'Geliştirmenin büyük kısmı bitti, yayına hazırlık sürüyor.',
+    detay:
+      'Aralık 2026 sonunda VDS sunucusunda yayına aldım. Site medizeyn.com adresinde HTTPS ile açılıyor; alan adlı e-posta da SPF, DKIM ve DMARC kayıtlarıyla çalışıyor.',
     rol: 'Projeyi tek başıma geliştiriyorum. İhtiyaç analizi, veritabanı tasarımı, backend, frontend, yönetim paneli, güvenlik ve sunucu kurulumu bende.',
     ozellikler: [
       'Üyelik birkaç adımda ilerliyor: başvuru, e-posta doğrulama, referans üye eşleştirme ve yönetici onayı',
@@ -187,7 +189,8 @@ export const projeler = [
       'Nginx',
       'Ubuntu',
     ],
-    link: '',
+    link: 'https://medizeyn.com',
+    linkMetni: 'medizeyn.com',
   },
   {
     baslik: 'Görme Engelliler İçin Türkçe Sesli Asistan',
